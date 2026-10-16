@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/k-ztop/spec/blob/main/data-model/risk.v1.schema.json",
+  "title": "Risk",
+  "description": "Risk score. 0..100, higher means riskier. Trust shown on screens and in KISA compatibility = 100 - score and is never stored.",
+  "type": "object",
+  "properties": {
+    "score": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "reasons": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Z][A-Z0-9_]*$"
+      },
+      "description": "Reason codes, e.g. NEW_DEVICE."
+    },
+    "factors": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/RiskFactor"
+      },
+      "description": "[draft]"
+    },
+    "source": {
+      "type": "string",
+      "description": "Producer, e.g. rule-engine."
+    },
+    "ttl": {
+      "type": "integer",
+      "description": "Seconds the score stays valid.",
+      "minimum": 0
+    },
+    "model_version": {
+      "type": "string",
+      "description": "Rule or model version, e.g. rules-0.9."
+    }
+  },
+  "required": [
+    "score",
+    "source",
+    "ttl",
+    "model_version"
+  ],
+  "$defs": {
+    "RiskFactor": {
+      "title": "RiskFactor",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "score": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "weight": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "name",
+        "score"
+      ]
+    }
+  }
+}

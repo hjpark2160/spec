@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/k-ztop/spec/blob/main/api/mgmt/schemas/simulate_request.v1.schema.json",
+  "title": "SimulateRequest",
+  "description": "M6 Simulate: preview of requests against a policy set version, or decision replay by decision_id.",
+  "type": "object",
+  "properties": {
+    "policy_set": {
+      "type": "string",
+      "pattern": "^[a-z0-9]([a-z0-9._-]{0,251}[a-z0-9])?$"
+    },
+    "version": {
+      "type": "integer",
+      "description": "PolicySet version; latest when omitted.",
+      "minimum": 0
+    },
+    "requests": {
+      "type": "array",
+      "items": {
+        "$ref": "../../../data-model/access_evaluation_request.v1.schema.json"
+      }
+    },
+    "decision_id": {
+      "type": "string",
+      "description": "Replay this past decision.",
+      "format": "uuid"
+    }
+  },
+  "required": [
+    "policy_set"
+  ]
+}

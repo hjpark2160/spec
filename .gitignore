@@ -1,0 +1,7 @@
+.build/
+gen/java/build/
+gen/java/.gradle/
+.idea/
+.vscode/
+*.iml
+.DS_Store

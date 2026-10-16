@@ -1,0 +1,88 @@
+# Problem type codes. One problems/<code>.md per entry.
+# Validated by speccheck against data-model/catalog/catalog.v1.schema.json.
+catalog: problems
+entries:
+  - code: invalid_request
+    status: draft
+    http_status: 400
+    source: 
+    description:
+      ko: 요청 형식 오류
+      en: Invalid request
+  - code: validation_failed
+    status: draft
+    http_status: 422
+    source: 
+    description:
+      ko: 검증 실패
+      en: Validation failed
+  - code: unauthenticated
+    status: draft
+    http_status: 401
+    source: 
+    description:
+      ko: 인증 필요
+      en: Unauthenticated
+  - code: forbidden
+    status: draft
+    http_status: 403
+    source: 
+    description:
+      ko: 권한 없음
+      en: Forbidden
+  - code: tenant_mismatch
+    status: draft
+    http_status: 403
+    source: 
+    description:
+      ko: 테넌트 불일치
+      en: Tenant mismatch
+  - code: not_found
+    status: draft
+    http_status: 404
+    source: 
+    description:
+      ko: 대상 없음
+      en: Not found
+  - code: version_conflict
+    status: draft
+    http_status: 409
+    source: 
+    description:
+      ko: 버전 충돌
+      en: Version conflict
+  - code: approval_required
+    status: draft
+    http_status: 202
+    source: 
+    description:
+      ko: 결재 대기
+      en: Approval required
+  - code: rate_limited
+    status: draft
+    http_status: 429
+    source: 
+    description:
+      ko: 요청 한도 초과
+      en: Rate limited
+  - code: unsupported_function
+    status: draft
+    http_status: 501
+    source: 
+    description:
+      ko: 지원하지 않는 함수
+      en: Unsupported function
+  - code: unavailable
+    status: draft
+    http_status: 503
+    source: 
+    description:
+      ko: 일시 사용 불가
+      en: Unavailable
+  - code: internal_error
+    status: draft
+    http_status: 500
+    source: 
+    description:
+      ko: 내부 오류
+      en: Internal error

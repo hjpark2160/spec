@@ -1,0 +1,38 @@
+# Reason codes. UPPER_SNAKE, no area prefix. The console adds texts per language.
+catalog: reason_codes
+description:
+  ko: 결정·위험점수·속성 조회의 근거 코드
+  en: Reason codes for decisions, risk scores and attribute lookups
+entries:
+  - code: ALLOW_POLICY
+    status: draft
+    source: 
+    description: {ko: 정책에 따라 허용, en: Permitted by policy}
+  - code: DENY_GRADE
+    status: draft
+    source: 
+    description: {ko: N2SF 등급 조건 불충족으로 거부, en: Denied by N2SF grade rule}
+  - code: DENY_RISK
+    status: draft
+    source: 
+    description: {ko: 위험점수 임계치 초과로 거부, en: Denied because the risk score is over the threshold}
+  - code: STEP_UP_REQUIRED
+    status: draft
+    source: 
+    description: {ko: 추가 인증 필요 (decision=false + step_up 의무), en: Step-up authentication required (decision=false + step_up obligation)}
+  - code: DENY_NO_POLICY
+    status: draft
+    source: 
+    description: {ko: 적용할 정책 없음, en: No applicable policy}
+  - code: DENY_PDP_UNAVAILABLE
+    status: draft
+    source: 
+    description: {ko: PDP 통신 단절 시 집행 정책 deny 적용, en: PDP unreachable; failsafe deny applied}
+  - code: NEW_DEVICE
+    status: draft
+    source: example (risk reason
+    description: {ko: 처음 보는 기기 (위험점수 근거), en: New device (risk reason)}
+  - code: NO_SOURCE
+    status: draft
+    source: F2 missing reason
+    description: {ko: 속성을 줄 소스가 없음, en: No source provides the attribute}

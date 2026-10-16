@@ -1,0 +1,35 @@
+# CAEP 1.0 event types received by F4.
+catalog: caep_events
+entries:
+  - code: https://schemas.openid.net/secevent/caep/event-type/session-revoked
+    status: draft
+    source: CAEP 1.0
+    description: {ko: session-revoked, en: session-revoked}
+  - code: https://schemas.openid.net/secevent/caep/event-type/token-claims-change
+    status: draft
+    source: CAEP 1.0
+    description: {ko: token-claims-change, en: token-claims-change}
+  - code: https://schemas.openid.net/secevent/caep/event-type/credential-change
+    status: draft
+    source: CAEP 1.0
+    description: {ko: credential-change, en: credential-change}
+  - code: https://schemas.openid.net/secevent/caep/event-type/assurance-level-change
+    status: draft
+    source: CAEP 1.0
+    description: {ko: assurance-level-change, en: assurance-level-change}
+  - code: https://schemas.openid.net/secevent/caep/event-type/device-compliance-change
+    status: draft
+    source: CAEP 1.0
+    description: {ko: device-compliance-change, en: device-compliance-change}
+  - code: https://schemas.openid.net/secevent/caep/event-type/session-established
+    status: draft
+    source: CAEP 1.0
+    description: {ko: session-established, en: session-established}
+  - code: https://schemas.openid.net/secevent/caep/event-type/session-presented
+    status: draft
+    source: CAEP 1.0
+    description: {ko: session-presented, en: session-presented}
+  - code: https://schemas.openid.net/secevent/caep/event-type/risk-level-change
+    status: draft
+    source: CAEP 1.0
+    description: {ko: risk-level-change, en: risk-level-change}

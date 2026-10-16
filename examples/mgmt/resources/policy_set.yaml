@@ -1,0 +1,9 @@
+apiVersion: kr.ztop/v1
+kind: PolicySet
+metadata:
+  tenant_id: default
+  name: ps-main
+spec:
+  policies: [web-portal-grade]
+  profile_chain: [common, n2sf, org-1]
+  combining: deny-overrides

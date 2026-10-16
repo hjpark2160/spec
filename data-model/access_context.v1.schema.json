@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/k-ztop/spec/blob/main/data-model/access_context.v1.schema.json",
+  "title": "AccessContext",
+  "description": "AuthZEN 1.0 Context with K-ZTOP environment attributes. In K-ZTOP, time, pep_id and session_id are expected; pep_id must equal the identity derived from the PEP client certificate.",
+  "type": "object",
+  "properties": {
+    "time": {
+      "type": "string",
+      "description": "Request time (RFC 3339 UTC).",
+      "format": "date-time"
+    },
+    "network_zone": {
+      "type": "string"
+    },
+    "ip": {
+      "type": "string",
+      "description": "Client IP address."
+    },
+    "geo": {
+      "type": "string",
+      "description": "Location. [draft] format is open."
+    },
+    "pep_id": {
+      "type": "string",
+      "description": "PEP that asked. Must match the verified certificate identity, otherwise 403."
+    },
+    "session_id": {
+      "type": "string",
+      "description": "User session."
+    },
+    "risk": {
+      "$ref": "risk.v1.schema.json",
+      "description": "Copy of the risk score at request time."
+    }
+  }
+}

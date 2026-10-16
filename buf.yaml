@@ -1,0 +1,11 @@
+# Protobuf workspace: runtime (F1 gRPC profile, F5 Connect) and extension SPI.
+version: v2
+modules:
+  - path: api/runtime/proto
+  - path: api/spi/proto
+lint:
+  use:
+    - STANDARD
+breaking:
+  use:
+    - FILE

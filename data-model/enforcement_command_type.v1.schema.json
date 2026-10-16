@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/k-ztop/spec/blob/main/data-model/enforcement_command_type.v1.schema.json",
+  "title": "EnforcementCommandType",
+  "description": "Command types sent to a PEP (F5 Command.type, ResponseAction.action).",
+  "type": "string",
+  "enum": [
+    "revoke_session",
+    "block_subject",
+    "quarantine_device",
+    "restrict"
+  ]
+}

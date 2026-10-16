@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/k-ztop/spec/blob/main/data-model/attribute_value.v1.schema.json",
+  "title": "AttributeValue",
+  "description": "One attribute value. Merge rule: highest-priority source within freshness_ttl.",
+  "type": "object",
+  "properties": {
+    "entity": {
+      "$ref": "entity_ref.v1.schema.json"
+    },
+    "name": {
+      "type": "string",
+      "description": "Attribute name area.name, lower case (e.g. risk.score).",
+      "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$"
+    },
+    "value": {
+      "description": "Value matching the catalog value_type."
+    },
+    "observed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "source": {
+      "type": "string",
+      "description": "Origin, e.g. pip.internal."
+    },
+    "stale": {
+      "type": "boolean",
+      "description": "True when older than the F2 max_age. Refresh is asynchronous. [draft]",
+      "readOnly": true
+    }
+  },
+  "required": [
+    "entity",
+    "name",
+    "value",
+    "observed_at",
+    "source"
+  ]
+}

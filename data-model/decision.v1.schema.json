@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/k-ztop/spec/blob/main/data-model/decision.v1.schema.json",
+  "title": "Decision",
+  "description": "Access decision (AuthZEN 1.0 Decision + K-ZTOP context). A conditional result (step-up etc.) is decision=false plus obligations. evaluated_at and latency_us are recorded in the decision event, not here.",
+  "type": "object",
+  "properties": {
+    "decision": {
+      "type": "boolean",
+      "description": "true = permit."
+    },
+    "context": {
+      "$ref": "#/$defs/DecisionContext"
+    }
+  },
+  "required": [
+    "decision"
+  ],
+  "$defs": {
+    "DecisionContext": {
+      "title": "DecisionContext",
+      "type": "object",
+      "properties": {
+        "decision_id": {
+          "type": "string",
+          "description": "Decision ID (UUIDv7). Links audit events.",
+          "format": "uuid"
+        },
+        "reason_codes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]*$"
+          },
+          "description": "Reason codes from data-model/catalog/reason_codes.yaml."
+        },
+        "obligations": {
+          "type": "array",
+          "items": {
+            "$ref": "obligation.v1.schema.json"
+          }
+        },
+        "policy_revision": {
+          "type": "string",
+          "description": "Bundle revision used, <tenant>:<policyset>@<n>.",
+          "pattern": "^[a-z][a-z0-9-]{2,31}:[a-z0-9]([a-z0-9._-]*[a-z0-9])?@[0-9]+$"
+        },
+        "ttl": {
+          "type": "integer",
+          "description": "Seconds the PEP may cache this decision. Permit: policy value (= decision token exp, default 300). Deny and step_up: 0. [draft]",
+          "minimum": 0
+        },
+        "decision_token": {
+          "type": "string",
+          "description": "Decision token (JWT). Present on permit."
+        }
+      },
+      "required": [
+        "decision_id",
+        "reason_codes",
+        "policy_revision"
+      ]
+    }
+  }
+}
