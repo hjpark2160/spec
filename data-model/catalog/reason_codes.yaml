@@ -36,3 +36,15 @@ entries:
     status: draft
     source: F2 missing reason
     description: {ko: 속성을 줄 소스가 없음, en: No source provides the attribute}
+  - code: DENY_LOA
+    status: draft
+    source: 
+    description: {ko: 테넌트 수용 최소 보증 수준(min_loa) 미달로 거부, en: Denied by tenant admission because the LoA is below min_loa}
+  - code: DENY_GROUP
+    status: draft
+    source: 
+    description: {ko: 테넌트 수용 허용 그룹(allowed_groups)에 없어 거부, en: Denied by tenant admission because the user is in no allowed group}
+  - code: DENY_EXPIRED
+    status: draft
+    source: 
+    description: {ko: 테넌트 수용 기한(valid_until)이 지나 거부, en: Denied by tenant admission because valid_until has passed}

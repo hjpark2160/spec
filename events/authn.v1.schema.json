@@ -56,6 +56,10 @@
     },
     "result": {
       "$ref": "#/$defs/AuthnResult"
+    },
+    "admission": {
+      "$ref": "#/$defs/AuthnAdmission",
+      "description": "event admission only: the tenant admission (TenantAdmission) decision. [draft]"
     }
   },
   "required": [
@@ -76,9 +80,10 @@
         "logout",
         "mfa_enroll",
         "mfa_change",
-        "token_revoke"
+        "token_revoke",
+        "admission"
       ],
-      "description": "[draft] values; more may be added."
+      "description": "[draft] values; more may be added. admission = tenant admission decision (TenantAdmission), written by the component that decides it."
     },
     "AuthnResult": {
       "title": "AuthnResult",
@@ -87,6 +92,33 @@
         "success",
         "failure"
       ]
+    },
+    "AuthnAdmission": {
+      "title": "AuthnAdmission",
+      "type": "object",
+      "properties": {
+        "decision": {
+          "$ref": "#/$defs/AdmissionDecision"
+        },
+        "policy": {
+          "type": "string",
+          "description": "TenantAdmission resource name that decided."
+        }
+      },
+      "required": [
+        "decision"
+      ],
+      "additionalProperties": false
+    },
+    "AdmissionDecision": {
+      "title": "AdmissionDecision",
+      "type": "string",
+      "enum": [
+        "admitted",
+        "denied",
+        "held"
+      ],
+      "description": "held = on_reject hold (waits for an administrator)."
     }
   }
 }
