@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/k-ztop/spec/blob/main/api/mgmt/schemas/simulate_response.v1.schema.json",
   "title": "SimulateResponse",
-  "description": "M6 Simulate response. replay is the evidence view (default); re-evaluation with the same input is optional. [draft]",
+  "description": "M6 Simulate response. replay is the evidence view (default); impact answers an impact review. [draft]",
   "type": "object",
   "properties": {
     "results": {
@@ -13,6 +13,9 @@
     },
     "replay": {
       "$ref": "#/$defs/ReplayEvidence"
+    },
+    "impact": {
+      "$ref": "#/$defs/ImpactResult"
     }
   },
   "required": [
@@ -61,6 +64,102 @@
         "decision_id",
         "policy_revision",
         "reevaluable"
+      ]
+    },
+    "ImpactResult": {
+      "title": "ImpactResult",
+      "type": "object",
+      "properties": {
+        "evaluated": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "changed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "permit_to_deny": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "deny_to_permit": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "obligations_changed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "not_reevaluable": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "samples": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ImpactSample"
+          },
+          "description": "Up to 100 changed decisions."
+        }
+      },
+      "required": [
+        "evaluated",
+        "changed"
+      ]
+    },
+    "ImpactSample": {
+      "title": "ImpactSample",
+      "type": "object",
+      "properties": {
+        "decision_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "subject": {
+          "$ref": "../../../data-model/entity_ref.v1.schema.json"
+        },
+        "resource": {
+          "$ref": "../../../data-model/entity_ref.v1.schema.json"
+        },
+        "action": {
+          "type": "string"
+        },
+        "before": {
+          "$ref": "#/$defs/ImpactOutcome"
+        },
+        "after": {
+          "$ref": "#/$defs/ImpactOutcome"
+        }
+      },
+      "required": [
+        "decision_id",
+        "before",
+        "after"
+      ]
+    },
+    "ImpactOutcome": {
+      "title": "ImpactOutcome",
+      "type": "object",
+      "properties": {
+        "decision": {
+          "type": "boolean"
+        },
+        "reason_codes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]*$"
+          }
+        },
+        "obligations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "decision"
       ]
     }
   }

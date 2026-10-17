@@ -24,7 +24,8 @@ info:
     name: Apache-2.0
     identifier: Apache-2.0
 servers:
-- url: https://{tenant}.{server}
+- url: https://{tenant}-admin.{server}
+  description: Tenant management host; the user host is {tenant}.{server}.
   variables:
     tenant:
       default: default
@@ -112,16 +113,22 @@ paths:
       parameters:
       - $ref: '#/components/parameters/Kind'
       - $ref: ../common/common.openapi.yaml#/components/parameters/Filter
+      - $ref: ../common/common.openapi.yaml#/components/parameters/OrderBy
       - $ref: ../common/common.openapi.yaml#/components/parameters/PageSize
       - $ref: ../common/common.openapi.yaml#/components/parameters/PageToken
+      - $ref: ../common/common.openapi.yaml#/components/parameters/Watch
       - $ref: ../common/common.openapi.yaml#/components/parameters/XRequestId
       responses:
         '200':
-          description: One page.
+          description: One page, or a change stream with watch=true.
           content:
             application/json:
               schema:
                 $ref: ./schemas/resource_list.v1.schema.json
+            text/event-stream:
+              schema:
+                type: string
+                description: Each event data is one resource envelope (JSON). [draft]
         '400':
           $ref: ../common/common.openapi.yaml#/components/responses/BadRequest
         '401':
@@ -289,11 +296,12 @@ components:
       name: kind
       in: path
       required: true
-      description: snake_case plural of the kind.
+      description: kebab-case plural of the kind.
       schema:
         type: string
         enum:
         - policies
+        - policy-sets
     Id:
       name: id
       in: path

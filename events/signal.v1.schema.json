@@ -48,6 +48,12 @@
     },
     "processing": {
       "$ref": "#/$defs/SignalProcessing"
+    },
+    "direction": {
+      "$ref": "#/$defs/SignalDirection"
+    },
+    "risk_change": {
+      "$ref": "#/$defs/RiskChange"
     }
   },
   "required": [
@@ -61,6 +67,33 @@
     "processing"
   ],
   "$defs": {
+    "RiskChange": {
+      "title": "RiskChange",
+      "type": "object",
+      "description": "Risk score change of the target (: trend from M8 aggregation). [draft]",
+      "properties": {
+        "score_before": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "score_after": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "reasons": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]*$"
+          }
+        }
+      },
+      "required": [
+        "score_after"
+      ]
+    },
     "SignalProcessing": {
       "title": "SignalProcessing",
       "type": "object",
@@ -78,6 +111,15 @@
       "required": [
         "cache_invalidated"
       ]
+    },
+    "SignalDirection": {
+      "title": "SignalDirection",
+      "type": "string",
+      "enum": [
+        "inbound",
+        "outbound"
+      ],
+      "description": "inbound = received by F4; outbound = sent by the K-ZTOP SSF transmitter. Default inbound."
     },
     "SignalRejectReason": {
       "title": "SignalRejectReason",

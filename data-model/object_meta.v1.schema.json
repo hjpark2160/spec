@@ -7,7 +7,7 @@
   "properties": {
     "tenant_id": {
       "type": "string",
-      "description": "Tenant. Must match the tenant of the request host; a mismatch is rejected with 403 tenant_mismatch. [draft] format.",
+      "description": "Tenant. Must match the tenant of the request host; a mismatch is rejected with 403 tenant_mismatch. Platform resources use the reserved value platform. [draft] format.",
       "pattern": "^[a-z][a-z0-9-]{2,31}$"
     },
     "name": {

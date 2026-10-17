@@ -25,7 +25,8 @@
       "type": "object",
       "properties": {
         "kind": {
-          "$ref": "../../../data-model/resource_kind.v1.schema.json"
+          "type": "string",
+          "pattern": "^[A-Z][A-Za-z0-9]*$"
         },
         "name": {
           "type": "string"

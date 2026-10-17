@@ -74,6 +74,46 @@
         },
         "command_webhook": {
           "$ref": "#/$defs/CommandWebhook"
+        },
+        "registered_ip": {
+          "type": "string",
+          "description": "IP address the PEP enrolled from; a connection from another address raises an alert.",
+          "readOnly": true
+        },
+        "software_version": {
+          "type": "string",
+          "readOnly": true
+        },
+        "capabilities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Obligation and command types the PEP reported in Hello.",
+          "readOnly": true
+        },
+        "binding": {
+          "$ref": "#/$defs/PepBinding"
+        },
+        "via_agent": {
+          "type": "boolean",
+          "description": "True when connected through the PEP Agent.",
+          "readOnly": true
+        },
+        "last_heartbeat_at": {
+          "type": "string",
+          "format": "date-time",
+          "readOnly": true
+        },
+        "cert_not_after": {
+          "type": "string",
+          "description": "Expiry of the PEP certificate.",
+          "format": "date-time",
+          "readOnly": true
+        },
+        "integrity": {
+          "$ref": "#/$defs/PepIntegrity",
+          "readOnly": true
         }
       },
       "required": [
@@ -81,6 +121,26 @@
         "failsafe"
       ],
       "additionalProperties": false
+    },
+    "PepIntegrity": {
+      "title": "PepIntegrity",
+      "type": "object",
+      "description": "Integrity check result of the PEP.",
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/IntegrityStatus"
+        },
+        "checked_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "detail": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "status"
+      ]
     },
     "PepType": {
       "title": "PepType",
@@ -168,6 +228,25 @@
       "enum": [
         "mtls",
         "hmac"
+      ]
+    },
+    "PepBinding": {
+      "title": "PepBinding",
+      "type": "string",
+      "enum": [
+        "grpc",
+        "rest"
+      ],
+      "description": "F5 binding in use.",
+      "readOnly": true
+    },
+    "IntegrityStatus": {
+      "title": "IntegrityStatus",
+      "type": "string",
+      "enum": [
+        "unknown",
+        "ok",
+        "failed"
       ]
     }
   }

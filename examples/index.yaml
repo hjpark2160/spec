@@ -82,3 +82,6 @@ examples:
   - file: mgmt/problem.validation_failed.json
     schema: api/common/schemas/problem.v1.schema.json
     note: "Approver tried to write ApprovalRequest.spec.state."
+  - file: events/signal.outbound.json
+    schema: events/rules.v1.schema.json
+    note: "Risk change sent to SSF receivers."
