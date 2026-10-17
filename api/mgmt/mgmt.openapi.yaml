@@ -277,6 +277,26 @@ paths:
           $ref: ../common/common.openapi.yaml#/components/responses/UnprocessableEntity
         '500':
           $ref: ../common/common.openapi.yaml#/components/responses/InternalError
+  /mgmt/v1/about:
+    get:
+      tags:
+      - audit
+      operationId: GetProductInfo
+      summary: Product, version, build and component versions. Administrators
+        only. [draft]
+      parameters:
+      - $ref: ../common/common.openapi.yaml#/components/parameters/XRequestId
+      responses:
+        '200':
+          description: Product information.
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/product_info.v1.schema.json
+        '401':
+          $ref: ../common/common.openapi.yaml#/components/responses/Unauthenticated
+        '403':
+          $ref: ../common/common.openapi.yaml#/components/responses/Forbidden
 components:
   securitySchemes:
     adminOidc:
