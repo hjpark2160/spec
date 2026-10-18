@@ -39,7 +39,7 @@
     },
     "rule": {
       "type": "string",
-      "description": "Rule or policy violated."
+      "description": "Rule or policy violated. Security baseline rules (etc., names starting with M) are recorded without a decision; every other violation carries decisionid (events/rules)."
     },
     "evidence": {
       "type": "object",

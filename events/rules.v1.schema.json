@@ -48,16 +48,39 @@
         "properties": {
           "type": {
             "const": "kr.ztop.violation.v1"
+          },
+          "data": {
+            "properties": {
+              "rule": {
+                "pattern": "^M-"
+              }
+            },
+            "required": [
+              "rule"
+            ]
           }
         },
         "required": [
-          "type"
+          "type",
+          "data"
         ]
       },
-      "then": {
-        "required": [
-          "decisionid"
-        ]
+      "else": {
+        "if": {
+          "properties": {
+            "type": {
+              "const": "kr.ztop.violation.v1"
+            }
+          },
+          "required": [
+            "type"
+          ]
+        },
+        "then": {
+          "required": [
+            "decisionid"
+          ]
+        }
       }
     },
     {
