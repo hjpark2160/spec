@@ -88,6 +88,10 @@ entries:
     status: draft
     source: matrix device
     description: {ko: 기기 조건(등록·관리·준수) 미충족으로 거부. 추가 인증으로 풀리지 않음, en: Denied because the device condition is not met; step-up does not lift it}
+  - code: DENY_NO_MODEL
+    status: draft
+    source: fail-closed (PDP
+    description: {ko: 번들에 정책 모델도 그 등급의 등급 규칙도 없어 C·S 자원을 거부(판단 근거 없음 = 닫힘), en: Denied because the bundle has no policy model and no grade rule for this C or S resource (fail closed)}
   - code: DENY_NETWORK
     status: draft
     source: matrix network
