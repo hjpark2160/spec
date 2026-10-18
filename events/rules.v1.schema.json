@@ -38,9 +38,25 @@
       },
       "then": {
         "required": [
-          "decisionid",
           "pepid"
-        ]
+        ],
+        "if": {
+          "properties": {
+            "data": {
+              "required": [
+                "command"
+              ]
+            }
+          },
+          "required": [
+            "data"
+          ]
+        },
+        "else": {
+          "required": [
+            "decisionid"
+          ]
+        }
       }
     },
     {
