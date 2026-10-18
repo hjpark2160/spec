@@ -30,6 +30,13 @@ entries:
     description:
       ko: 권한 없음
       en: Forbidden
+  - code: unknown_sample
+    status: draft
+    http_status: 422
+    source: sample manifest v0.2 (SP-E
+    description:
+      ko: 등록되지 않은 샘플
+      en: Unknown sample
   - code: tenant_mismatch
     status: draft
     http_status: 403

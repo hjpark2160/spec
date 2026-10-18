@@ -13,6 +13,7 @@ Errors of the K-ZTOP-defined REST APIs are RFC 9457 Problem Details.
 | [`validation_failed`](validation_failed.md) | 422 | 검증 실패 | Validation failed |
 | [`unauthenticated`](unauthenticated.md) | 401 | 인증 필요 | Unauthenticated |
 | [`forbidden`](forbidden.md) | 403 | 권한 없음 | Forbidden |
+| [`unknown_sample`](unknown_sample.md) | 422 | 등록되지 않은 샘플 | Unknown sample |
 | [`tenant_mismatch`](tenant_mismatch.md) | 403 | 테넌트 불일치 | Tenant mismatch |
 | [`not_found`](not_found.md) | 404 | 대상 없음 | Not found |
 | [`version_conflict`](version_conflict.md) | 409 | 버전 충돌 | Version conflict |
