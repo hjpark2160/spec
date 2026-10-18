@@ -32,6 +32,16 @@
     "risk": {
       "$ref": "risk.v1.schema.json",
       "description": "Copy of the risk score at request time."
+    },
+    "session_expires_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the user session ends (its max lifetime or idle limit, whichever is first); the PDP caps the decision ttl to the time left. [draft]"
+    },
+    "reauth_expires_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the subject must authenticate again; caps the decision ttl. Absent = computed from subject.properties.auth_time and the cell's reauth.period. [draft]"
     }
   }
 }

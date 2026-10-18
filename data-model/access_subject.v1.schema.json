@@ -66,6 +66,11 @@
         "clearance": {
           "type": "string",
           "description": "N2SF clearance."
+        },
+        "auth_time": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Time of the last authentication (OIDC auth_time, seconds since the epoch) for reauth.period and max_age. [draft]"
         }
       }
     }

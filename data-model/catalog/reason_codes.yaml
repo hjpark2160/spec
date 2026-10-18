@@ -76,6 +76,26 @@ entries:
     status: draft
     source: PEP SDK Enforcer
     description: {ko: 허가에 붙은 의무를 PEP가 수행하지 못해(처리기 없음·실패) PEP가 거부, en: Denied by the PEP because it could not carry out an obligation of the permit (no handler or the handler failed)}
+  - code: DENY_CELL
+    status: draft
+    source: policy matrix cell deny
+    description: {ko: 정책 매트릭스에서 이 주체 유형은 이 등급에 접근할 수 없어 거부, en: Denied because the policy matrix gives this subject class no access at this level}
+  - code: DENY_DEVICE
+    status: draft
+    source: matrix device
+    description: {ko: 기기 조건(등록·관리·준수) 미충족으로 거부. 추가 인증으로 풀리지 않음, en: Denied because the device condition is not met; step-up does not lift it}
+  - code: DENY_NETWORK
+    status: draft
+    source: matrix network
+    description: {ko: 허용된 네트워크 구역·원격 접속 조건 밖이라 거부, en: Denied because the request comes from outside the allowed network zones}
+  - code: DENY_CONCURRENCY
+    status: draft
+    source: matrix max_sessions
+    description: {ko: 동시 세션 수 제한을 넘어 거부, en: Denied because the subject has too many concurrent sessions}
+  - code: APPROVAL_REQUIRED
+    status: draft
+    source: pending result
+    description: {ko: 승인을 받은 뒤 다시 평가해야 함 (완료 전 불허), en: Approval is needed; ask again after it is granted (not allowed until then)}
   - code: TRUST_EXCEPTION
     status: draft
     source: TrustException skip_steps

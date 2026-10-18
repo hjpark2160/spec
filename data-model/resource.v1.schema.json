@@ -56,6 +56,14 @@
         "admission_ref": {
           "type": "string",
           "description": "Per-resource admission condition, set by the resource admin."
+        },
+        "site_ref": {
+          "type": "string",
+          "description": "Site the resource belongs to; absent = matched by a Site selector or the default site. [draft]"
+        },
+        "level": {
+          "type": "string",
+          "description": "Level name of the site's policy model; absent = derived from n2sf_grade (ModelLevel.n2sf_grades). [draft]"
         }
       },
       "required": [

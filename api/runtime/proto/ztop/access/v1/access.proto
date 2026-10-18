@@ -72,6 +72,8 @@ message DecisionContext {
   string decision_token = 6;
   // Other context members not defined by K-ZTOP.
   google.protobuf.Struct extra = 7;
+  // Four-state outcome: permit, permit_conditional, pending, deny, error. [draft]
+  string result = 8;
 }
 
 // EvaluateResponse is the AuthZEN Decision.

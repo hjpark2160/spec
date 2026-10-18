@@ -55,6 +55,9 @@ examples:
   - file: mgmt/resources/policy_set.yaml
     schema: data-model/policy_set.v1.schema.json
     note: "Policy set with deny-overrides."
+  - file: mgmt/resources/policy_model.yaml
+    schema: data-model/policy_model.v1.schema.json
+    note: "Tenant copy of the N2SF-type model, edition 2."
   - file: mgmt/apply.request.json
     schema: api/mgmt/schemas/apply_request.v1.schema.json
     note: "Apply a policy set change with its change request."

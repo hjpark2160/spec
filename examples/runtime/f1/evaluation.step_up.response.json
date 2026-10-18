@@ -15,6 +15,7 @@
       }
     ],
     "policy_revision": "default:ps-main@42",
-    "ttl": 0
+    "ttl": 0,
+    "result": "pending"
   }
 }

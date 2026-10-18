@@ -78,6 +78,27 @@
       "description": "Sampling rate 0..1 when sampled; absent means all decisions are recorded.",
       "minimum": 0,
       "maximum": 1
+    },
+    "result": {
+      "$ref": "../data-model/decision.v1.schema.json#/$defs/DecisionResult"
+    },
+    "model": {
+      "$ref": "../data-model/policy_model.v1.schema.json#/$defs/PolicyModelRef",
+      "description": "Policy model edition that decided. [draft]"
+    },
+    "site": {
+      "type": "string",
+      "description": "Site the resource resolved to. [draft]"
+    },
+    "matrix_cell": {
+      "$ref": "#/$defs/DecisionMatrixCell"
+    },
+    "stages": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/DecisionStage"
+      },
+      "description": "Result of each formula step in order (0 attributes... 5 result). [draft]"
     }
   },
   "required": [
@@ -131,6 +152,61 @@
         "initial",
         "reevaluation"
       ]
+    },
+    "DecisionMatrixCell": {
+      "title": "DecisionMatrixCell",
+      "type": "object",
+      "description": "Cell used: subject classes merged and the level. [draft]",
+      "properties": {
+        "subject_classes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "level": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "DecisionStage": {
+      "title": "DecisionStage",
+      "type": "object",
+      "description": "[draft]",
+      "properties": {
+        "stage": {
+          "$ref": "#/$defs/DecisionStageName"
+        },
+        "passed": {
+          "type": "boolean"
+        },
+        "reason_codes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]*$"
+          }
+        }
+      },
+      "required": [
+        "stage",
+        "passed"
+      ],
+      "additionalProperties": false
+    },
+    "DecisionStageName": {
+      "title": "DecisionStageName",
+      "type": "string",
+      "enum": [
+        "attributes",
+        "mandatory",
+        "risk",
+        "permission",
+        "step_up",
+        "result"
+      ],
+      "description": "Formula steps 0-5. [draft]"
     }
   }
 }
