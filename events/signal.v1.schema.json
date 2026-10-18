@@ -54,6 +54,17 @@
     },
     "risk_change": {
       "$ref": "#/$defs/RiskChange"
+    },
+    "event_claims": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9_]*$"
+      },
+      "additionalProperties": {
+        "type": "string"
+      },
+      "existingJavaType": "java.util.Map<String, String>",
+      "description": "Non-identifying claims of the SET event that detection rules match on: current_status, change_type, credential_type, current_level, previous_level. Never names, addresses or free text. [draft]"
     }
   },
   "required": [

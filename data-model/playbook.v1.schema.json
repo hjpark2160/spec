@@ -108,12 +108,13 @@
         "shorten_session",
         "revoke_session",
         "restrict",
+        "reevaluate",
         "quarantine_device",
         "notify",
         "lock_account",
         "reset_credential"
       ],
-      "description": "block (F5 block_subject), step_up (assurance down), shorten_session (ttl, idle, reauth), revoke_session (F5 revoke_session, token revocation), restrict (F5 restrict + obligation), quarantine_device (F5 quarantine_device, EDR), notify (notification, webhook, SSF), lock_account and reset_credential (IdP). [draft]"
+      "description": "block (F5 block_subject), step_up (assurance down), shorten_session (ttl, idle, reauth), revoke_session (F5 revoke_session, token revocation), restrict (F5 restrict + obligation), reevaluate (F5 reevaluate: drop cached decisions, keep the session; RR-6a), quarantine_device (F5 quarantine_device, EDR), notify (notification, webhook, SSF), lock_account and reset_credential (IdP). [draft]"
     },
     "PlaybookOrder": {
       "title": "PlaybookOrder",

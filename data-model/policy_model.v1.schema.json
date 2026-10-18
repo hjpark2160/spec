@@ -274,7 +274,7 @@
         },
         "phishing_resistant": {
           "type": "boolean",
-          "description": "Phishing-resistant authentication required (amr); missing = step-up."
+          "description": "Phishing-resistant authentication required: subject amr holds hwk, phr or phrh; missing = step-up."
         },
         "device": {
           "$ref": "#/$defs/DeviceRequirement"
@@ -297,7 +297,7 @@
         "max_sessions": {
           "type": "integer",
           "minimum": 1,
-          "description": "Concurrent sessions of the subject; more = deny DENY_CONCURRENCY."
+          "description": "Concurrent sessions of the subject; more = deny DENY_CONCURRENCY. Checked when the PIP gives session.active_count (draft name)."
         },
         "failsafe": {
           "$ref": "pep.v1.schema.json#/$defs/FailsafeMode",
@@ -347,7 +347,7 @@
     "NetworkRequirement": {
       "title": "NetworkRequirement",
       "type": "object",
-      "description": "Not met = deny DENY_NETWORK. [draft]",
+      "description": "Allowed network zones (context.network_zone). Outside them (or from external, internet, remote when no zones are listed) is remote access; remote deny or unlisted = deny DENY_NETWORK. No zone given while a condition needs it = EVAL_ATTRIBUTE_MISSING. [draft]",
       "properties": {
         "zones": {
           "type": "array",
@@ -439,12 +439,13 @@
           "items": {
             "$ref": "#/$defs/WorkloadIdentity"
           },
-          "minItems": 1
+          "minItems": 1,
+          "description": "Identity proofs that are all required (mtls, workload_token); the PEP passes the presented ones in subject.properties.identity_proofs (draft name)."
         },
         "token_ttl_max": {
           "type": "integer",
           "minimum": 0,
-          "description": "Longest credential lifetime accepted (seconds)."
+          "description": "Longest credential lifetime accepted in seconds (subject.properties.token_ttl, draft name)."
         },
         "paths": {
           "type": "array",
