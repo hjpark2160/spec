@@ -35,6 +35,7 @@ tags:
   - name: evaluation
   - name: search
   - name: metadata
+  - name: revocation
 paths:
   /access/v1/evaluation:
     post:
@@ -183,6 +184,47 @@ paths:
             application/json:
               schema:
                 $ref: './schemas/authzen_configuration.v1.schema.json'
+  /access/v1/token-revocations:
+    post:
+      tags: [revocation]
+      operationId: RevokeDecisionTokens
+      summary: Revoke decision tokens of a session, a subject or by jti. [draft]
+      description: |
+        Called by the component that ends a session or blocks a subject (management server
+        response action, runtime PA module). The PDP finds the unexpired tokens it issued,
+        records their jti in `token_revocations` with a new `rev_gen` and stamps that generation
+        on every later token, so a receiver holding an older revocation list re-evaluates
+        (verification profile). Errors are RFC 9457 problems.
+      security:
+        - serviceMtls: []
+      parameters:
+        - $ref: '../common/common.openapi.yaml#/components/parameters/XRequestId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: './schemas/token_revocation_request.v1.schema.json'
+      responses:
+        '200':
+          description: Revoked (revoked may be 0 when no unexpired token matched).
+          headers:
+            X-Request-ID:
+              $ref: '../common/common.openapi.yaml#/components/headers/XRequestId'
+          content:
+            application/json:
+              schema:
+                $ref: './schemas/token_revocation_response.v1.schema.json'
+        '400':
+          $ref: '../common/common.openapi.yaml#/components/responses/BadRequest'
+        '401':
+          $ref: '../common/common.openapi.yaml#/components/responses/Unauthenticated'
+        '403':
+          $ref: '../common/common.openapi.yaml#/components/responses/Forbidden'
+        '500':
+          $ref: '../common/common.openapi.yaml#/components/responses/InternalError'
+        '503':
+          $ref: '../common/common.openapi.yaml#/components/responses/Unavailable'
   /.well-known/jwks.json:
     get:
       tags: [metadata]
@@ -211,6 +253,9 @@ components:
     pepMtls:
       type: mutualTLS
       description: PEP client certificate issued by F5 enrollment. pep_id is derived from it.
+    serviceMtls:
+      type: mutualTLS
+      description: Certificate of a K-ZTOP component of the tenant (management server, runtime). [draft]
   responses:
     AuthzenError:
       description: AuthZEN error (400, 401, 403, 500). Body is an error message string.

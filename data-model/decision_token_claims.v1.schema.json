@@ -44,6 +44,11 @@
         "type": "string"
       }
     },
+    "auth_time": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "NumericDate of the subject's last authentication (F1 subject.properties.auth_time), when known. Receivers that asked for max_age (step-up) check it. [draft]"
+    },
     "decision_id": {
       "type": "string",
       "format": "uuid"
