@@ -72,6 +72,22 @@
     "admission": {
       "$ref": "#/$defs/AuthnAdmission",
       "description": "event admission only: the tenant admission (TenantAdmission) decision. [draft]"
+    },
+    "reason": {
+      "$ref": "#/$defs/SessionEndReason",
+      "description": "event session_end only. [draft]"
+    },
+    "ended_session": {
+      "type": "string",
+      "description": "event session_end only: IdP session id that ended, or * for every session of the subject (sign-out of all sessions, lockout). [draft]"
+    },
+    "replaced_by": {
+      "type": "string",
+      "description": "event session_end reason elsewhere only: SHA-256 (hex, first 16) of the new session id. [draft]"
+    },
+    "by": {
+      "$ref": "../data-model/entity_ref.v1.schema.json",
+      "description": "event session_end reason revoked only: the administrator who ended it. [draft]"
     }
   },
   "required": [
@@ -93,9 +109,10 @@
         "mfa_enroll",
         "mfa_change",
         "token_revoke",
-        "admission"
+        "admission",
+        "session_end"
       ],
-      "description": "[draft] values; more may be added. admission = tenant admission decision (TenantAdmission), written by the component that decides it."
+      "description": "[draft] values; more may be added. admission = tenant admission decision (TenantAdmission), written by the component that decides it. session_end = an IdP session ended for a reason other than the user's own logout (reason), written by keycloak-ext."
     },
     "AuthnResult": {
       "title": "AuthnResult",
@@ -131,6 +148,20 @@
         "held"
       ],
       "description": "held = on_reject hold (waits for an administrator)."
+    },
+    "SessionEndReason": {
+      "title": "SessionEndReason",
+      "type": "string",
+      "enum": [
+        "logout",
+        "idle",
+        "max_session",
+        "elsewhere",
+        "revoked",
+        "locked",
+        "unknown"
+      ],
+      "description": "Why an IdP session ended: logout = the user signed out, idle = no activity (SSO idle), max_session = SSO maximum, elsewhere = the session count limit ended the oldest session at a new sign-in, revoked = an administrator ended it, locked = the account was disabled by lockout, unknown = anything else. Keycloak 26 reports no event for idle and max_session expiry, so these are not written yet. [draft]"
     }
   }
 }

@@ -40,6 +40,9 @@ examples:
   - file: events/authn.admission.json
     schema: events/rules.v1.schema.json
     note: "kr.ztop.authn.v1 tenant admission denied."
+  - file: events/authn.session_end.json
+    schema: events/rules.v1.schema.json
+    note: "kr.ztop.authn.v1 session ended by the session count limit at a new sign-in."
   - file: events/signal.json
     schema: events/rules.v1.schema.json
     note: "kr.ztop.signal.v1 event (data checked against dataschema)."
