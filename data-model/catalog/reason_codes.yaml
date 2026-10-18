@@ -64,3 +64,7 @@ entries:
     status: draft
     source: PEP Agent, F5 block_subject / quarantine_device
     description: {ko: F5 명령으로 차단된 주체·기기라 PEP가 거부, en: Denied by the PEP because the subject or device is blocked by an F5 command}
+  - code: TRUST_EXCEPTION
+    status: draft
+    source: TrustException skip_steps
+    description: {ko: 승인·게시된 신뢰도 예외로 위험·기기 단계를 건너뛰고 허용 (등급 단계는 건너뛰지 않음), en: Permitted with a published trust exception that waived the risk or device step (never the grade step)}

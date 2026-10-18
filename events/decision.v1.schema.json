@@ -58,6 +58,13 @@
       "type": "string",
       "description": "jti of the decision token issued, if any."
     },
+    "trust_exceptions": {
+      "type": "array",
+      "description": "Names of the Published TrustException resources that covered the request. [draft]",
+      "items": {
+        "type": "string"
+      }
+    },
     "trigger": {
       "$ref": "#/$defs/DecisionTrigger"
     },
