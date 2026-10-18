@@ -72,6 +72,10 @@ entries:
     status: draft
     source: PEP Agent, F5 block_subject / quarantine_device
     description: {ko: F5 명령으로 차단된 주체·기기라 PEP가 거부, en: Denied by the PEP because the subject or device is blocked by an F5 command}
+  - code: DENY_OBLIGATION_UNSUPPORTED
+    status: draft
+    source: PEP SDK Enforcer
+    description: {ko: 허가에 붙은 의무를 PEP가 수행하지 못해(처리기 없음·실패) PEP가 거부, en: Denied by the PEP because it could not carry out an obligation of the permit (no handler or the handler failed)}
   - code: TRUST_EXCEPTION
     status: draft
     source: TrustException skip_steps
