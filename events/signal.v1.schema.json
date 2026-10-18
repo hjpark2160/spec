@@ -39,7 +39,7 @@
     },
     "set_event_type": {
       "type": "string",
-      "description": "CAEP event URI of the SET.",
+      "description": "CAEP or RISC event URI of the SET.",
       "format": "uri"
     },
     "transmitter": {
@@ -129,7 +129,8 @@
         "unknown_transmitter",
         "replayed_jti",
         "stale_iat",
-        "out_of_scope"
+        "out_of_scope",
+        "invalid_format"
       ],
       "description": "Only when SET verification failed. [draft]"
     }
