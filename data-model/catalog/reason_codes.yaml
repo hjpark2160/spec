@@ -36,6 +36,10 @@ entries:
     status: draft
     source: F2 missing reason
     description: {ko: 속성을 줄 소스가 없음, en: No source provides the attribute}
+  - code: EXPIRED
+    status: draft
+    source: F2 missing reason
+    description: {ko: 속성 값의 유효 기간(위험점수 ttl·속성 TTL)이 지나 쓰지 않음, en: The attribute value is past its validity (risk score ttl or attribute TTL) and is not served}
   - code: DENY_LOA
     status: draft
     source: 
