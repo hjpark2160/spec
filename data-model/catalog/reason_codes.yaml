@@ -72,3 +72,15 @@ entries:
     status: draft
     source: TrustException skip_steps
     description: {ko: 승인·게시된 신뢰도 예외로 위험·기기 단계를 건너뛰고 허용 (등급 단계는 건너뛰지 않음), en: Permitted with a published trust exception that waived the risk or device step (never the grade step)}
+  - code: EVAL_ATTRIBUTE_MISSING
+    status: draft
+    source: policy model v0.2 4.2 (evaluation error = deny
+    description: {ko: 판단에 필요한 속성을 알 수 없어(값 없음·PIP 연결 안 됨) 거부, en: Denied because an attribute the decision needs is unknown (no value or the PIP is unreachable)}
+  - code: EVAL_ATTRIBUTE_EXPIRED
+    status: draft
+    source: policy model v0.2 4.2 (evaluation error = deny
+    description: {ko: 판단에 필요한 속성의 유효 기간이 지나 거부, en: Denied because an attribute the decision needs is past its validity}
+  - code: EVAL_POLICY_ERROR
+    status: draft
+    source: policy model v0.2 4.2 (evaluation error = deny, XACML Indeterminate
+    description: {ko: 정책 평가 오류(실행 오류·판단 계약 위반)로 거부, en: Denied because a policy could not be evaluated (runtime error or decision contract violation)}
