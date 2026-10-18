@@ -7,7 +7,7 @@
   "properties": {
     "type": {
       "type": "string",
-      "description": "step_up, session_ttl, mask, watermark, record, clipboard_block, download_block...",
+      "description": "step_up, session_ttl, mask, watermark, record, clipboard_block, download_block, upload_block, print_block...",
       "pattern": "^[a-z][a-z0-9_]*$"
     },
     "params": {

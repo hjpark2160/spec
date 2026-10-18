@@ -31,3 +31,11 @@ entries:
     status: draft
     source: 
     description: {ko: 내려받기 차단, en: Block downloads}
+  - code: upload_block
+    status: draft
+    source: samples - RBI, PAM file transfer
+    description: {ko: 올리기(파일 업로드) 차단, en: Block uploads}
+  - code: print_block
+    status: draft
+    source: samples - RBI
+    description: {ko: 인쇄 차단, en: Block printing}

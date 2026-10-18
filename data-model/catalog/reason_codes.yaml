@@ -48,3 +48,11 @@ entries:
     status: draft
     source: 
     description: {ko: 테넌트 수용 기한(valid_until)이 지나 거부, en: Denied by tenant admission because valid_until has passed}
+  - code: DENY_TIME
+    status: draft
+    source: samples - PAM business hours
+    description: {ko: 허용 시간대(업무 시간 등) 밖이라 거부, en: Denied outside the allowed time window (business hours etc.)}
+  - code: DENY_URL_CATEGORY
+    status: draft
+    source: samples - RBI page navigation
+    description: {ko: 이동하려는 주소의 분류(URL 분류)가 막혀 있어 거부, en: Denied because the URL category of the target is blocked}
