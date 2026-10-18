@@ -92,9 +92,13 @@
         "approve",
         "reject",
         "login",
-        "ops"
+        "ops",
+        "create",
+        "update",
+        "membership",
+        "provision"
       ],
-      "description": "[draft] values; more may be added."
+      "description": "[draft] values; more may be added. create/update/delete/membership: IdP user and group changes (KC-01). provision: a result of ztop-scim at a provisioning target (kind ProvisioningTarget, name = target, target = user or group, action scim.create|scim.update|scim.deactivate|scim.delete|scim.group_add|scim.group_remove)."
     }
   }
 }
