@@ -54,6 +54,18 @@
       "type": "string",
       "description": "IdP issuer."
     },
+    "username": {
+      "type": "string",
+      "description": "Login name at the IdP. Personal data: masked in the store and SIEM, sent unmasked only to runtime subscribers (alias). [draft]"
+    },
+    "email": {
+      "type": "string",
+      "description": "E-mail of the subject. Personal data, as username. [draft]"
+    },
+    "client_ip": {
+      "type": "string",
+      "description": "Address the login came from. Personal data, as username. [draft]"
+    },
     "result": {
       "$ref": "#/$defs/AuthnResult"
     },

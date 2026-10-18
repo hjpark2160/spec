@@ -31,3 +31,17 @@ entries:
     value_type: string
     pii: true
     description: {ko: "인사 부서", en: "HR department"}
+  - code: authn.last_login_ip
+    status: draft
+    source: 2.2 (authn event, merge latest
+    entity_type: user
+    value_type: string
+    pii: true
+    description: {ko: "마지막 로그인 주소 (authn 이벤트)", en: "Address of the last login (authn event)"}
+  - code: authn.last_acr
+    status: draft
+    source: 2.2 (authn event, merge latest
+    entity_type: user
+    value_type: string
+    pii: false
+    description: {ko: "마지막 로그인의 인증 수준 (loa1~loa3)", en: "Assurance level of the last login (loa1~loa3)"}
