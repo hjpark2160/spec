@@ -69,6 +69,13 @@
       },
       "description": "Obligation types attached to this decision. [draft] summary form."
     },
+    "ztop_obl": {
+      "type": "array",
+      "items": {
+        "$ref": "obligation.v1.schema.json"
+      },
+      "description": "The obligations of this decision with their params (e.g. mask fields, watermark text), signed with the decision so a PEP or application can carry them out without trusting an unsigned header. Absent when the decision has none. [draft]"
+    },
     "iat": {
       "type": "integer",
       "description": "NumericDate.",
