@@ -56,3 +56,11 @@ entries:
     status: draft
     source: samples - RBI page navigation
     description: {ko: 이동하려는 주소의 분류(URL 분류)가 막혀 있어 거부, en: Denied because the URL category of the target is blocked}
+  - code: ALLOW_FAILSAFE
+    status: draft
+    source: PEP Agent failsafe allow
+    description: {ko: PDP 통신 단절 시 집행 정책 allow 적용 (C·S 등급 자원에는 쓰지 않음), en: PDP unreachable; failsafe allow applied (never for C and S resources)}
+  - code: DENY_BLOCKED
+    status: draft
+    source: PEP Agent, F5 block_subject / quarantine_device
+    description: {ko: F5 명령으로 차단된 주체·기기라 PEP가 거부, en: Denied by the PEP because the subject or device is blocked by an F5 command}
