@@ -64,6 +64,10 @@ entries:
     status: draft
     source: samples - RBI page navigation
     description: {ko: 이동하려는 주소의 분류(URL 분류)가 막혀 있어 거부, en: Denied because the URL category of the target is blocked}
+  - code: ALLOW_RESTRICTED
+    status: draft
+    source: matrix restricted, NIST SP 1800-35 C-6·H-6
+    description: {ko: 기기·네트워크 조건은 못 맞췄지만 셀의 제한 접근으로 의무(내려받기 차단 등)와 함께 허용, en: The device or network condition is not met; permitted with the cell's restricted-access obligations (e.g. download block)}
   - code: ALLOW_FAILSAFE
     status: draft
     source: PEP Agent failsafe allow

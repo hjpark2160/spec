@@ -317,6 +317,9 @@
         },
         "workload": {
           "$ref": "#/$defs/WorkloadRequirement"
+        },
+        "restricted": {
+          "$ref": "#/$defs/RestrictedAccess"
         }
       },
       "additionalProperties": false
@@ -361,6 +364,51 @@
         }
       },
       "additionalProperties": false
+    },
+    "RestrictedAccess": {
+      "title": "RestrictedAccess",
+      "type": "object",
+      "description": "Restricted access instead of a deny (NIST SP 1800-35 C-6 and H-6): when the device or network condition named in when is not met, an action listed in actions is still allowed with these obligations (result permit_conditional, reason ALLOW_RESTRICTED). Another action, a PEP that does not report every obligation type in its capabilities, and an unknown attribute keep the deny. A level for N2SF grade C may not fall back on the device (meta-policy); adding it to a cell relaxes the cell. [draft]",
+      "properties": {
+        "when": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RestrictedCondition"
+          },
+          "minItems": 1,
+          "uniqueItems": true,
+          "description": "Conditions that fall back to restricted access instead of DENY_DEVICE or DENY_NETWORK. The cell must have that condition."
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Actions allowed under the restriction; empty or left out = [read]."
+        },
+        "obligations": {
+          "type": "array",
+          "items": {
+            "$ref": "obligation.v1.schema.json"
+          },
+          "minItems": 1,
+          "description": "What the PEP must enforce, e.g. download_block, clipboard_block, watermark (catalog obligation_types)."
+        }
+      },
+      "required": [
+        "when",
+        "obligations"
+      ],
+      "additionalProperties": false
+    },
+    "RestrictedCondition": {
+      "title": "RestrictedCondition",
+      "type": "string",
+      "enum": [
+        "device",
+        "network"
+      ],
+      "description": "A mandatory condition restricted access can stand in for. [draft]"
     },
     "SessionLimits": {
       "title": "SessionLimits",
