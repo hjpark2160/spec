@@ -88,3 +88,7 @@ entries:
     status: draft
     source: policy model v0.2 4.2 (evaluation error = deny, XACML Indeterminate
     description: {ko: 정책 평가 오류(실행 오류·판단 계약 위반)로 거부, en: Denied because a policy could not be evaluated (runtime error or decision contract violation)}
+  - code: DENY_TOKEN_INVALID
+    status: draft
+    source: subject.properties.id_token
+    description: {ko: "PEP가 보낸 주체 토큰이 신뢰하는 발급자의 것으로 확인되지 않아(서명·발급자·대상·기간·sub 불일치) 거부", en: "Denied because the subject token from the PEP does not verify against a trusted issuer (signature, issuer, audience, time or sub)"}
