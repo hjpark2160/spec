@@ -1,3 +1,10 @@
+# SPDX-FileCopyrightText: 2026 SGA Solutions Co., Ltd.
+# SPDX-License-Identifier: Apache-2.0
+#
+# Author: SGA Solutions <sga-zt-platform@sgacorp.kr>
+# Created: 2026-10-17
+# Purpose: Catalog of obligation types that a PEP must carry out when returned with a decision.
+
 # Obligation types. PEP type handlers carry them out; a PEP that cannot handle an
 # obligation must not grant access (decision token rule 10).
 catalog: obligation_types

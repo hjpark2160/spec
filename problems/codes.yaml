@@ -1,3 +1,10 @@
+# SPDX-FileCopyrightText: 2026 SGA Solutions Co., Ltd.
+# SPDX-License-Identifier: Apache-2.0
+#
+# Author: SGA Solutions <sga-zt-platform@sgacorp.kr>
+# Created: 2026-10-17
+# Purpose: Catalog of problem type codes with HTTP status and descriptions.
+
 # Problem type codes. One problems/<code>.md per entry.
 # Validated by speccheck against data-model/catalog/catalog.v1.schema.json.
 catalog: problems

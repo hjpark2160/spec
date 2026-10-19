@@ -1,3 +1,10 @@
+# SPDX-FileCopyrightText: 2026 SGA Solutions Co., Ltd.
+# SPDX-License-Identifier: Apache-2.0
+#
+# Author: SGA Solutions <sga-zt-platform@sgacorp.kr>
+# Created: 2026-10-17
+# Purpose: Catalog of CAEP event types received by the signal service.
+
 # CAEP 1.0 event types received by F4.
 catalog: caep_events
 entries:

@@ -1,3 +1,10 @@
+# SPDX-FileCopyrightText: 2026 SGA Solutions Co., Ltd.
+# SPDX-License-Identifier: Apache-2.0
+#
+# Author: SGA Solutions <sga-zt-platform@sgacorp.kr>
+# Created: 2026-10-17
+# Purpose: Catalog of standard action names such as read, write and delete.
+
 # Action names. More may be added through the catalog.
 catalog: actions
 entries:

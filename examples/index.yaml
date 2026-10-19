@@ -1,3 +1,10 @@
+# SPDX-FileCopyrightText: 2026 SGA Solutions Co., Ltd.
+# SPDX-License-Identifier: Apache-2.0
+#
+# Author: SGA Solutions <sga-zt-platform@sgacorp.kr>
+# Created: 2026-10-17
+# Purpose: Index mapping every example file to the schema it must satisfy, validated by speccheck.
+
 # Every example and the schema it must satisfy. speccheck validates all of them.
 # Events: the envelope is checked with events/rules.v1.schema.json and data with its dataschema.
 examples:

@@ -1,3 +1,10 @@
+# SPDX-FileCopyrightText: 2026 SGA Solutions Co., Ltd.
+# SPDX-License-Identifier: Apache-2.0
+#
+# Author: SGA Solutions <sga-zt-platform@sgacorp.kr>
+# Created: 2026-10-17
+# Purpose: Catalog of standard attribute names with value types and schemas.
+
 # Standard attribute names (area.name). Values follow the schema named in value_schema.
 catalog: attributes
 entries:
