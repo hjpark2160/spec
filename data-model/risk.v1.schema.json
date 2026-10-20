@@ -37,6 +37,10 @@
     "model_version": {
       "type": "string",
       "description": "Rule or model version, e.g. rules-0.9."
+    },
+    "completeness": {
+      "$ref": "observation.v1.schema.json#/$defs/QualityStatus",
+      "description": "Whether all inputs of the model were present. A missing input never gives a complete 0. [draft]"
     }
   },
   "required": [

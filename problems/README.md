@@ -22,3 +22,5 @@ Errors of the K-ZTOP-defined REST APIs are RFC 9457 Problem Details.
 | [`unsupported_function`](unsupported_function.md) | 501 | 지원하지 않는 함수 | Unsupported function |
 | [`unavailable`](unavailable.md) | 503 | 일시 사용 불가 | Unavailable |
 | [`internal_error`](internal_error.md) | 500 | 내부 오류 | Internal error |
+| [`payload_too_large`](payload_too_large.md) | 413 | 요청 크기 초과 | Payload too large |
+| [`cursor_expired`](cursor_expired.md) | 410 | 커서 보관 기한 지남 | Cursor expired |

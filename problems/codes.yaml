@@ -100,3 +100,17 @@ entries:
     description:
       ko: 내부 오류
       en: Internal error
+  - code: payload_too_large
+    status: draft
+    http_status: 413
+    source: 
+    description:
+      ko: 요청 크기 초과
+      en: Payload too large
+  - code: cursor_expired
+    status: draft
+    http_status: 410
+    source: 
+    description:
+      ko: 커서 보관 기한 지남
+      en: Cursor expired

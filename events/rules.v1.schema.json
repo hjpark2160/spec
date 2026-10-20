@@ -248,6 +248,25 @@
           }
         }
       }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "kr.ztop.context.v1"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "dataschema": {
+            "const": "https://github.com/k-ztop/spec/blob/main/events/context.v1.schema.json"
+          }
+        }
+      }
     }
   ]
 }

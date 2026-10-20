@@ -131,3 +131,27 @@ entries:
     status: draft
     source: subject.properties.id_token
     description: {ko: "PEP가 보낸 주체 토큰이 신뢰하는 발급자의 것으로 확인되지 않아(서명·발급자·대상·기간·sub 불일치) 거부", en: "Denied because the subject token from the PEP does not verify against a trusted issuer (signature, issuer, audience, time or sub)"}
+  - code: STALE
+    status: draft
+    source: context missing reason
+    description: {ko: "관측이 정책이 허용하는 나이(max_age)보다 오래됨", en: "The observation is older than the policy allows (max_age)"}
+  - code: UNKNOWN_ATTRIBUTE
+    status: draft
+    source: context missing reason
+    description: {ko: "카탈로그에 없는 속성", en: "The attribute is not in the catalog"}
+  - code: QUALITY_INSUFFICIENT
+    status: draft
+    source: context missing reason
+    description: {ko: "값의 품질이 정책이 요구하는 수준보다 낮음", en: "The value's quality is below what the policy requires"}
+  - code: VALUE_CONFLICT
+    status: draft
+    source: context missing reason
+    description: {ko: "같은 시각의 서로 다른 값이 충돌해 고를 수 없음", en: "Different values for the same time conflict and none can be chosen"}
+  - code: SOURCE_UNAVAILABLE
+    status: draft
+    source: context missing reason
+    description: {ko: "값을 줄 정보원이 지금 응답하지 않음", en: "The source of the value is unavailable"}
+  - code: POLICY_CONTEXT_INCOMPLETE
+    status: draft
+    source: strict profile
+    description: {ko: "판단에 필요한 정보의 출처·품질 근거가 모자라 거부", en: "Denied because the context lacks source or quality evidence the decision needs"}

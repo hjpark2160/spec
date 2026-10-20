@@ -101,3 +101,6 @@ examples:
   - file: events/signal.outbound.json
     schema: events/rules.v1.schema.json
     note: "Risk change sent to SSF receivers."
+  - file: events/context.json
+    schema: events/rules.v1.schema.json
+    note: "Context change after an observation (no values)."
