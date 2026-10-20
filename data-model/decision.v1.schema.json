@@ -56,6 +56,17 @@
         },
         "result": {
           "$ref": "#/$defs/DecisionResult"
+        },
+        "context_snapshot_id": {
+          "type": "string",
+          "description": "PCH snapshot the decision read; only when the PDP reads the policy context query. [draft]"
+        },
+        "context_revisions": {
+          "type": "array",
+          "description": "Context revision of each entity the decision read. A PEP does not cache a decision older than an invalidation revision it already saw. [draft]",
+          "items": {
+            "$ref": "#/$defs/ContextRevision"
+          }
         }
       },
       "required": [
@@ -75,6 +86,28 @@
         "error"
       ],
       "description": "K-ZTOP four-state convention on top of the AuthZEN boolean: permit (decision true), permit_conditional (decision true with obligations the PEP can enforce), pending (decision false; step-up or approval first - a step_up obligation or APPROVAL_REQUIRED says which, then ask again), deny (decision false), error (decision false; evaluation error, EVAL_* reason codes). A PEP that does not read it stays correct with the boolean. [draft]"
+    },
+    "ContextRevision": {
+      "title": "ContextRevision",
+      "type": "object",
+      "description": "Entity and its context revision. [draft]",
+      "properties": {
+        "entity_type": {
+          "type": "string"
+        },
+        "entity_id": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "entity_type",
+        "entity_id",
+        "revision"
+      ]
     }
   }
 }

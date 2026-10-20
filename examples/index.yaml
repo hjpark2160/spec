@@ -104,3 +104,6 @@ examples:
   - file: events/context.json
     schema: events/rules.v1.schema.json
     note: "Context change after an observation (no values)."
+  - file: runtime/f1/evaluation.context_revisions.response.json
+    schema: data-model/decision.v1.schema.json
+    note: "Permit with the PCH snapshot and context revisions it read."

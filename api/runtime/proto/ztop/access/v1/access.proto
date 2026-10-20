@@ -81,6 +81,16 @@ message DecisionContext {
   google.protobuf.Struct extra = 7;
   // Four-state outcome: permit, permit_conditional, pending, deny, error. [draft]
   string result = 8;
+  // PCH snapshot and context revisions the decision read. [draft]
+  string context_snapshot_id = 9;
+  repeated ContextRevision context_revisions = 10;
+}
+
+// ContextRevision is an entity and its context revision (decision.v1 ContextRevision).
+message ContextRevision {
+  string entity_type = 1;
+  string entity_id = 2;
+  int64 revision = 3;
 }
 
 // EvaluateResponse is the AuthZEN Decision.
