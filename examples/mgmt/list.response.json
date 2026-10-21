@@ -20,7 +20,7 @@
         "engine": "opa",
         "language": "rego",
         "source": {
-          "inline": "package ztop.web\\ndefault allow := false"
+          "inline": "package ztop.web\n\ndefault allow := false\n"
         }
       },
       "status": {
