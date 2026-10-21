@@ -41,6 +41,17 @@
     "completeness": {
       "$ref": "observation.v1.schema.json#/$defs/QualityStatus",
       "description": "Whether all inputs of the model were present. A missing input never gives a complete 0. [draft]"
+    },
+    "raw_score": {
+      "type": [
+        "number",
+        "string"
+      ],
+      "description": "The producer's own score or level before conversion by the Source's registered score model (score_model). The PCH sets it; score is then on the common scale. [draft]"
+    },
+    "score_model": {
+      "type": "string",
+      "description": "model_version of the Source's registered score model that converted raw_score to score (source.v1 score_models). Absent = sent on the common scale. [draft]"
     }
   },
   "required": [

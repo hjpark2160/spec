@@ -147,6 +147,10 @@ entries:
     status: draft
     source: context missing reason
     description: {ko: "같은 시각의 서로 다른 값이 충돌해 고를 수 없음", en: "Different values for the same time conflict and none can be chosen"}
+  - code: RETRACTED
+    status: draft
+    source: receipt reason_code
+    description: {ko: "같은 출처의 값이 철회된 시각 이전의 관측이라 반영하지 않음(삭제된 값이 되살아나지 않음)", en: "Not applied: observed before the source's value was retracted (a removed value does not come back)"}
   - code: SOURCE_UNAVAILABLE
     status: draft
     source: context missing reason
