@@ -23,6 +23,14 @@
     "id"
   ],
   "$defs": {
+    "DeviceIdKind": {
+      "title": "DeviceIdKind",
+      "type": "string",
+      "enum": [
+        "mac"
+      ],
+      "description": "What device_id is when it is not the device's canonical id. mac: a MAC address the PEP saw (RADIUS Calling-Station-Id, lower case with colons). The PDP looks it up among the managed devices (device.posture mac_addresses): not found or on two devices = no device (DENY_DEVICE with DEVICE_NOT_MANAGED); found = that device with low device assurance, which meets the device condition up to S and not for C (DENY_DEVICE with DEVICE_ID_WEAK), since a MAC can be forged. Counts only within the PEP's attribute contract, like device_id. [draft]"
+    },
     "SubjectProperties": {
       "title": "SubjectProperties",
       "type": "object",
@@ -62,6 +70,9 @@
         },
         "device_id": {
           "type": "string"
+        },
+        "device_id_kind": {
+          "$ref": "#/$defs/DeviceIdKind"
         },
         "clearance": {
           "type": "string",

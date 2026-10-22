@@ -95,6 +95,14 @@ entries:
     status: draft
     source: matrix device
     description: {ko: 기기 조건(등록·관리·준수) 미충족으로 거부. 추가 인증으로 풀리지 않음, en: Denied because the device condition is not met; step-up does not lift it}
+  - code: DEVICE_NOT_MANAGED
+    status: draft
+    source: RADIUS Calling-Station-Id
+    description: {ko: "PEP가 본 기기 MAC이 관리 기기 목록(device.posture mac_addresses)에 없거나 두 기기에 있어 기기를 알 수 없음 (DENY_DEVICE와 함께)", en: "The device MAC the PEP saw is not among the managed devices or is on two of them, so the device is unknown (with DENY_DEVICE)"}
+  - code: DEVICE_ID_WEAK
+    status: draft
+    source: RADIUS Calling-Station-Id
+    description: {ko: "MAC으로만 식별한 기기라 신뢰도가 낮아 C 자원의 기기 조건을 채우지 못함 (DENY_DEVICE와 함께)", en: "The device is identified by its MAC only; low assurance does not meet the device condition of a C resource (with DENY_DEVICE)"}
   - code: DENY_NO_MODEL
     status: draft
     source: fail-closed (PDP
