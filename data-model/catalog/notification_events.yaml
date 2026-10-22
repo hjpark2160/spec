@@ -57,7 +57,7 @@ entries:
     recipients: "operator, security"
     defaults: {screen: true, email: false, os: false}
     mandatory: false
-    description: {ko: "위험 상위·차단 급증", en: "Risk or block surge"}
+    description: {ko: "위험 상위·거부 급증", en: "Risk or deny surge"}
   - code: platform_alert
     status: draft
     source: UI 01 7.2
