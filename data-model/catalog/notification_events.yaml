@@ -128,3 +128,10 @@ entries:
     defaults: {screen: true, email: true, os: false}
     mandatory: false
     description: {ko: "계정·권한 점검 시기", en: "Account and privilege review due"}
+  - code: rule_disabled
+    status: draft
+    source: 2026-10-22
+    recipients: "security officer, tenant ZT admin"
+    defaults: {screen: true, email: true, os: false}
+    mandatory: false
+    description: {ko: "탐지 규칙·대응 규칙·플레이북 꺼짐·삭제 (결재 없이 바뀌는 보안 규칙)", en: "Detection rule, response rule or playbook turned off or deleted"}
