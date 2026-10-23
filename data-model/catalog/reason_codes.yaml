@@ -167,3 +167,7 @@ entries:
     status: draft
     source: strict profile
     description: {ko: "판단에 필요한 정보의 출처·품질 근거가 모자라 거부", en: "Denied because the context lacks source or quality evidence the decision needs"}
+  - code: EGRESS_BLOCKED
+    status: draft
+    source: 
+    description: {ko: "격리 브라우저의 바깥 연결이 egress 규칙으로 막힘(내부 대역·메타데이터·루프백 주소로 풀리거나 허용 밖 포트, 예외 목록 밖)", en: "A remote browser connection was refused by the egress rules (it resolved to an internal, metadata or loopback address, or used a port that is not allowed, outside the exception list)"}
