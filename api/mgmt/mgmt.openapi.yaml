@@ -104,6 +104,38 @@ paths:
           $ref: ../common/common.openapi.yaml#/components/responses/Conflict
         '500':
           $ref: ../common/common.openapi.yaml#/components/responses/InternalError
+  /mgmt/v1/{kind}/{id}/versions:
+    get:
+      tags:
+      - resources
+      operationId: ListVersions
+      summary: Versions of one resource from its history, newest first. [draft]
+      description: Needs the same read permission as M1 Get on the kind. From the resource history (basic
+        design 4.9), without the documents. The history stays after a delete, so a deleted resource still
+        answers (its last line is operation delete); 404 only when the resource never existed.
+      parameters:
+      - $ref: '#/components/parameters/Kind'
+      - $ref: '#/components/parameters/Id'
+      - $ref: ../common/common.openapi.yaml#/components/parameters/PageSize
+      - $ref: ../common/common.openapi.yaml#/components/parameters/PageToken
+      - $ref: ../common/common.openapi.yaml#/components/parameters/XRequestId
+      responses:
+        '200':
+          description: One page of versions.
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/resource_version_list.v1.schema.json
+        '400':
+          $ref: ../common/common.openapi.yaml#/components/responses/BadRequest
+        '401':
+          $ref: ../common/common.openapi.yaml#/components/responses/Unauthenticated
+        '403':
+          $ref: ../common/common.openapi.yaml#/components/responses/Forbidden
+        '404':
+          $ref: ../common/common.openapi.yaml#/components/responses/NotFound
+        '500':
+          $ref: ../common/common.openapi.yaml#/components/responses/InternalError
   /mgmt/v1/{kind}:
     get:
       tags:

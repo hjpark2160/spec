@@ -77,6 +77,9 @@ examples:
   - file: mgmt/list.response.json
     schema: api/mgmt/schemas/resource_list.v1.schema.json
     note: "M2 GET /mgmt/v1/policies?filter=status.phase=\"Published\" AND metadata.labels.profile=\"n2sf\""
+  - file: mgmt/versions.response.json
+    schema: api/mgmt/schemas/resource_version_list.v1.schema.json
+    note: "GET /mgmt/v1/policy-sets/ps-main/versions: the versions that exist, newest first."
   - file: mgmt/validate.response.json
     schema: api/mgmt/schemas/validate_response.v1.schema.json
     note: "M5: failsafe allow on a C-grade PEP is refused."

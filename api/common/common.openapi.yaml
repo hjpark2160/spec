@@ -65,7 +65,16 @@ components:
       description: |
         AIP-160 style field comparison, e.g.
         `status.phase="Published" AND metadata.labels.profile="n2sf"`.
-        Supported operators are draft.
+        Supported: comparisons `= != < <= > >=`, has `:` (an array element, or `:*` for
+        presence), `AND`, `OR`, `NOT`, parentheses, juxtaposition as AND; values are
+        "quoted strings", numbers, true/false, null or bare words. Field names are dotted paths of
+        `[A-Za-z0-9_]` segments.
+        Wildcards (AIP-160): in a quoted string compared with `=` or `!=`, `*` stands for any run of
+        characters, so `metadata.labels.display_name="*보고서*"` is a partial match and
+        `spec.id="/demo/*"` a prefix match. A value with `*` matches case-insensitively and needs at
+        least two other characters (`"*a*"` is refused with 400); without `*` the comparison stays
+        exact. There is no escape for a literal `*`. Pickers combine fields with OR, e.g.
+        `metadata.name="*hr*" OR metadata.labels.display_name="*hr*"`. [draft]
       schema:
         type: string
     OrderBy:
