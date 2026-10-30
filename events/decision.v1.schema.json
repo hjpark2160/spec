@@ -99,6 +99,9 @@
         "$ref": "#/$defs/DecisionStage"
       },
       "description": "Result of each formula step in order (0 attributes... 5 result). [draft]"
+    },
+    "aggregate": {
+      "$ref": "#/$defs/DecisionAggregate"
     }
   },
   "required": [
@@ -113,6 +116,38 @@
     "trigger"
   ],
   "$defs": {
+    "DecisionAggregate": {
+      "title": "DecisionAggregate",
+      "type": "object",
+      "description": "Present when this event stands for several identical simple permits (same subject, resource, action, outcome, policy revision, PEP and session; O grade) in one window: the first decision is written in full, the rest are counted and written as one event at the end of the window. decision_id is the first decision's. [draft]",
+      "properties": {
+        "count": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Decisions this event stands for (the first one included)."
+        },
+        "first_time": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "last_time": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "window_s": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Window length in seconds."
+        }
+      },
+      "required": [
+        "count",
+        "first_time",
+        "last_time",
+        "window_s"
+      ],
+      "additionalProperties": false
+    },
     "DecisionRequestSummary": {
       "title": "DecisionRequestSummary",
       "type": "object",
