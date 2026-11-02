@@ -124,7 +124,7 @@
         "count": {
           "type": "integer",
           "minimum": 1,
-          "description": "Decisions this event stands for (the first one included)."
+          "description": "Decisions after the first one in the window. The first is written as its own event with its decision id, so the window held count + 1 decisions."
         },
         "first_time": {
           "type": "string",

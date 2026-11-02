@@ -55,6 +55,10 @@
     "command": {
       "$ref": "../data-model/enforcement_command_type.v1.schema.json",
       "description": "Command type when enforcing an F5 command."
+    },
+    "aggregate": {
+      "$ref": "decision.v1.schema.json#/$defs/DecisionAggregate",
+      "description": "Present when this event stands for several identical simple permits the PEP enforced in one window (same subject, resource, action, mode, PEP and session; O grade, no obligations): the first is written in full, the rest are counted, as for decision events. [draft]"
     }
   },
   "required": [
